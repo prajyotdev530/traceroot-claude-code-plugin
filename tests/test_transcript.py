@@ -33,6 +33,9 @@ def test_malformed_json_lines_skipped(tmp_path):
     "null", "42", "true", '"text"', "[1, 2]",
     '{"type": "user", "message": "text"}',
     '{"type": "assistant", "message": [1]}',
+    '{"type": "user", "message": null}',
+    '{"type": "user", "message": []}',
+    '{"type": "user", "message": ""}',
 ])
 def test_lines_that_are_not_rows_leave_the_turn_around_them_intact(tmp_path, line):
     """Valid JSON that is not a transcript row is skipped like malformed JSON."""
