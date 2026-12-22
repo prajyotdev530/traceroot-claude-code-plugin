@@ -30,7 +30,9 @@ class Turn:
 def _is_record(row) -> bool:
     """Return True if a parsed line has the shape every reader of a row relies on:
     an object whose message, when it has one, is an object too."""
-    return isinstance(row, dict) and isinstance(row.get("message") or {}, dict)
+    return isinstance(row, dict) and (
+        "message" not in row or isinstance(row["message"], dict)
+    )
 
 
 def read_all_records(path: str) -> list[dict]:
